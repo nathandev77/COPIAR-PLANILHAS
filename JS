@@ -1,0 +1,39 @@
+
+  // --- CONFIGURAÇÃO ---
+var NOME_PLANILHA_ORIGEM = "nome"; // 👈 Mude para o nome da sua aba de origem
+var NOME_PLANILHA_DESTINO = "numero"; // 👈 Mude para o nome da sua aba de destino
+// --------------------
+
+function copiarColunaInteira() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(); // Pega a planilha ativa
+  var planilhaOrigem = ss.getSheetByName(NOME_PLANILHA_ORIGEM);
+  var planilhaDestino = ss.getSheetByName(NOME_PLANILHA_DESTINO);
+
+  if (!planilhaOrigem) {
+    SpreadsheetApp.getUi().alert('Aba de ORIGEM não encontrada: "' + NOME_PLANILHA_ORIGEM + '"');
+    return;
+  }
+  if (!planilhaDestino) {
+    SpreadsheetApp.getUi().alert('Aba de DESTINO não encontrada: "' + NOME_PLANILHA_DESTINO + '"');
+    return;
+  }
+
+  // 1. Pega o último número da linha que contém dados na Coluna A
+  var ultimaLinha = planilhaOrigem.getLastRow();
+  
+  // 2. Define o intervalo de origem (ex: "A1:A50")
+  // Usamos A1 para começar da primeira linha. Mude para A2 se quiser pular o cabeçalho.
+  var rangeOrigem = planilhaOrigem.getRange("C1:C" + ultimaLinha);
+  
+  // 3. Pega os valores
+  var valores = rangeOrigem.getValues();
+  
+  // 4. Define o intervalo de destino (mesmo tamanho, mas na Coluna B)
+  // Usamos B1. Mude para B2 se pulou o cabeçalho em cima.
+  var rangeDestino = planilhaDestino.getRange(1, 77, valores.length, 1); // (linha, coluna, numLinhas, numColunas)
+  
+  // 5. Cola os valores
+  rangeDestino.setValues(valores);
+  
+  SpreadsheetApp.getUi().alert('Dados copiados com sucesso!');
+}
